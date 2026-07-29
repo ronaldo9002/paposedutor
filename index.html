@@ -43,11 +43,15 @@
     }(window, document,'script');
 
     fbq('init', '956814029145851');
+    fbq('track', 'PageView');
     fbq('track', 'Purchase', {value: 10.00, currency: 'BRL'});
   </script>
-  <noscript><img height="1" width="1" style="display:none"
-    src="https://www.facebook.com/tr?id=956814029145851&ev=PageView&noscript=1"
-  /></noscript>
+  <!-- Ajustado para enviar o evento Purchase diretamente no noscript com os parâmetros corretos -->
+  <noscript>
+    <img height="1" width="1" style="display:none"
+      src="https://www.facebook.com/tr?id=956814029145851&ev=Purchase&cd[value]=10.00&cd[currency]=BRL&noscript=1"
+    />
+  </noscript>
 </head>
 
 <body>
@@ -55,10 +59,10 @@
   <div class="loader"></div>
 
   <script>
+    // Aumentado para 5000ms (5 segundos) para garantir a execução do Pixel
     setTimeout(function(){
-      window.location.href = "https://drive.google.com/drive/folders/1vfsOk6PiX8aM-qf_NIsiUEKwqU_FQrEn?usp=sharing"; // Substitua pela URL de destino
-    }, 3000); // 3 segundos
+      window.location.href = "https://drive.google.com/drive/folders/1vfsOk6PiX8aM-qf_NIsiUEKwqU_FQrEn?usp=sharing";
+    }, 5000);
   </script>
 </body>
 </html>
-
